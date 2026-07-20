@@ -16,7 +16,7 @@ public class Rating {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "Id")
-    private Integer id;
+    private Integer ratingId;
 
     @Column(name = "moodysRating", length = 125)
     private String moodysRating;

@@ -22,7 +22,7 @@ public class CurvePoint {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "Id")
-    private Integer id;
+    private Integer curvePointId;
 
     @Column(name = "CurveId")
     private Integer curveId;

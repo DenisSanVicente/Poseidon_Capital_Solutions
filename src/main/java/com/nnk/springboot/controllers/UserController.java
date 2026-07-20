@@ -1,27 +1,27 @@
 package com.nnk.springboot.controllers;
 
 import com.nnk.springboot.domain.User;
-import com.nnk.springboot.repositories.UserRepository;
+import com.nnk.springboot.service.UserService;
 import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
 public class UserController {
 
-    @Autowired
-    private UserRepository userRepository;
+    private final UserService userService;
 
-    @RequestMapping("/user/list")
+    public UserController(UserService userService) {
+        this.userService = userService;
+    }
+
+    @GetMapping("/user/list")
     public String home(Model model) {
-        model.addAttribute("users", userRepository.findAll());
+        model.addAttribute("users", userService.findAll());
         return "user/list";
     }
 
@@ -33,17 +33,13 @@ public class UserController {
     @PostMapping("/user/validate")
     public String validate(
             @Valid User user,
-            BindingResult result,
-            Model model
+            BindingResult result
     ) {
         if (result.hasErrors()) {
             return "user/add";
         }
 
-        BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
-        user.setPassword(encoder.encode(user.getPassword()));
-
-        userRepository.save(user);
+        userService.save(user);
 
         return "redirect:/user/list";
     }
@@ -53,10 +49,7 @@ public class UserController {
             @PathVariable("id") Integer id,
             Model model
     ) {
-        User user = userRepository.findById(id)
-                .orElseThrow(() ->
-                        new IllegalArgumentException("Invalid user Id: " + id)
-                );
+        User user = userService.findById(id);
 
         user.setPassword("");
         model.addAttribute("user", user);
@@ -68,33 +61,21 @@ public class UserController {
     public String updateUser(
             @PathVariable("id") Integer id,
             @Valid User user,
-            BindingResult result,
-            Model model
+            BindingResult result
     ) {
         if (result.hasErrors()) {
             return "user/update";
         }
 
-        BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
-        user.setPassword(encoder.encode(user.getPassword()));
-        user.setId(id);
-
-        userRepository.save(user);
+        user.setUserId(id);
+        userService.save(user);
 
         return "redirect:/user/list";
     }
 
     @GetMapping("/user/delete/{id}")
-    public String deleteUser(
-            @PathVariable("id") Integer id,
-            Model model
-    ) {
-        User user = userRepository.findById(id)
-                .orElseThrow(() ->
-                        new IllegalArgumentException("Invalid user Id: " + id)
-                );
-
-        userRepository.delete(user);
+    public String deleteUser(@PathVariable("id") Integer id) {
+        userService.deleteById(id);
 
         return "redirect:/user/list";
     }

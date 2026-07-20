@@ -19,11 +19,11 @@ public class BidListService {
         return bidListRepository.findAll();
     }
 
-    public BidList findById(Integer id) {
-        return bidListRepository.findById(id)
+    public BidList findById(Integer bidListId) {
+        return bidListRepository.findById(bidListId)
                 .orElseThrow(() ->
                         new IllegalArgumentException(
-                                "Invalid Bid Id: " + id
+                                "Invalid Bid Id: " + bidListId
                         )
                 );
     }
@@ -32,7 +32,7 @@ public class BidListService {
         return bidListRepository.save(bidList);
     }
 
-    public void deleteById(Integer id) {
-        bidListRepository.deleteById(id);
+    public void deleteById(Integer bidListId) {
+        bidListRepository.deleteById(bidListId);
     }
 }

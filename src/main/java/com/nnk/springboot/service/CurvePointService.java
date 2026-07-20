@@ -20,11 +20,11 @@ public class CurvePointService {
         return curvePointRepository.findAll();
     }
     
-    public CurvePoint findById(Integer id) {
-        return curvePointRepository.findById(id)
+    public CurvePoint findById(Integer curvePointId) {
+        return curvePointRepository.findById(curvePointId)
                 .orElseThrow(() ->
                         new IllegalArgumentException(
-                                "Invalid CurvePoint Id : " + id
+                                "Invalid CurvePoint Id : " + curvePointId
                         )
                 );
     }
@@ -33,7 +33,7 @@ public class CurvePointService {
         return curvePointRepository.save(curvePoint);
     }
 
-    public void deleteById(Integer id) {
-        curvePointRepository.deleteById(id);
+    public void deleteById(Integer curvePointId) {
+        curvePointRepository.deleteById(curvePointId);
     }
 }

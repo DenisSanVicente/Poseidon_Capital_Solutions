@@ -16,7 +16,7 @@ public class RuleName {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "Id")
-    private Integer id;
+    private Integer ruleNameId;
 
     @Column(name = "name", length = 125)
     private String name;

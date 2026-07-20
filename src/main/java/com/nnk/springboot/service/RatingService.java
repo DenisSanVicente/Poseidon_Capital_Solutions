@@ -22,11 +22,11 @@ public class RatingService {
     }
 
 
-    public Rating findById(Integer id) {
-        return ratingRepository.findById(id)
+    public Rating findById(Integer ratingId) {
+        return ratingRepository.findById(ratingId)
                 .orElseThrow(() ->
                         new IllegalArgumentException(
-                                "Invalid Rating id : " + id
+                                "Invalid Rating id : " + ratingId
                         ));
     }
 
@@ -36,9 +36,7 @@ public class RatingService {
     }
 
 
-    public void deleteById(Integer id) {
-        ratingRepository.deleteById(id);
+    public void deleteById(Integer ratingId) {
+        ratingRepository.deleteById(ratingId);
     }
-
-
 }

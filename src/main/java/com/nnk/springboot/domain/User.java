@@ -17,7 +17,7 @@ public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "Id")
-    private Integer id;
+    private Integer userId;
 
     @NotBlank(message = "Username is mandatory")
     @Size(max = 125, message = "Username must contain no more than 125 characters")

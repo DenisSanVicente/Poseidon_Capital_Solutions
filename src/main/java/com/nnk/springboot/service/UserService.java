@@ -29,7 +29,7 @@ public class UserService {
         return userRepository.findById(userId)
                 .orElseThrow(() ->
                         new IllegalArgumentException(
-                                "Invalid User Id: " + userId
+                                "Invalid User Id : " + userId
                         )
                 );
     }

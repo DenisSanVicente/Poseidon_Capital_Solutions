@@ -1,48 +1,131 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" 
-	  xmlns:th="http://www.thymeleaf.org">
-<head>
-<meta charset="utf-8"/>
-<title>Home</title>
-<link rel="stylesheet" type="text/css" href="../../css/bootstrap.min.css">
-</head>
-<body>
-<div class="container">
-	<div class="row">
-		<div class="col-6">
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
 
-		</div>
-		<div class="col-6 text-right">
-			<a href="/">Home</a>&nbsp;|&nbsp;<a href="/login">Login</a>
-		</div>
-	</div>
-	<div class="row"><h2>User List</h2></div>
-	<div class="row">
-		<a href="/user/add" class="btn btn-primary btn-sm">Add New</a>
-		<table class="table table-bordered">
-			<thead>
-				<tr>
-					<th>Id</th>
-					<th>Full Name</th>
-					<th>User Name</th>
-					<th>Role</th>
-					<th>Action</th>
-				</tr>
-			</thead>
-			<tbody>
-				<tr th:each="user : ${users}">
-					<td style="width: 10%" th:text="${user.id}"></td>
-					<td th:text="${user.fullname}"></td>
-					<td th:text="${user.username}"></td>
-					<td style="width: 25%" th:text="${user.role}"></td>
-					<td style="width: 15%" class="text-center">
-						<a th:href="@{/user/update/{id}(id=${user.id})}">Edit</a>&nbsp;|&nbsp;
-						<a th:href="@{/user/delete/{id}(id=${user.id})}">Delete</a>
-					</td>
-				</tr>
-			</tbody>
-		</table>
-	</div>
+<head>
+    <meta charset="UTF-8">
+    <title>User List</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/bootstrap.min.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="row mt-3 mb-4">
+
+        <div class="col-9">
+
+            <a th:href="@{/bidList/list}">Bid List</a>
+            &nbsp;|&nbsp;
+
+            <a th:href="@{/curvePoint/list}">Curve Points</a>
+            &nbsp;|&nbsp;
+
+            <a th:href="@{/rating/list}">Ratings</a>
+            &nbsp;|&nbsp;
+
+            <a th:href="@{/trade/list}">Trades</a>
+            &nbsp;|&nbsp;
+
+            <a th:href="@{/ruleName/list}">Rules</a>
+            &nbsp;|&nbsp;
+
+            <a th:href="@{/user/list}">Users</a>
+
+        </div>
+
+        <div class="col-3 text-right">
+
+            <form th:action="@{/logout}" method="post">
+
+                <button type="submit"
+                        class="btn btn-outline-danger btn-sm">
+                    Logout
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-12">
+            <h2>User List</h2>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-12">
+
+            <a th:href="@{/user/add}"
+               class="btn btn-primary btn-sm">
+                Add New
+            </a>
+
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+
+            <table class="table table-bordered">
+
+                <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Full Name</th>
+                    <th>Username</th>
+                    <th>Role</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="user : ${users}">
+
+                    <td th:text="${user.userId}"></td>
+
+                    <td th:text="${user.fullname}"></td>
+
+                    <td th:text="${user.username}"></td>
+
+                    <td th:text="${user.role}"></td>
+
+                    <td class="text-center">
+
+                        <a th:href="@{/user/update/{id}(id=${user.userId})}">
+                            Edit
+                        </a>
+
+                        &nbsp;|&nbsp;
+
+                        <a th:href="@{/user/delete/{id}(id=${user.userId})}">
+                            Delete
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(users)}">
+                    <td colspan="5" class="text-center">
+                        No users found.
+                    </td>
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
 </div>
+
 </body>
 </html>

@@ -1,27 +1,154 @@
-# spring-boot
-## Technical:
+# Poseidon Capital Solutions
 
-1. Spring Boot 3.1.0
-2. Java 17
-3. Thymeleaf
-4. Bootstrap v.4.3.1
+## Description
 
+Poseidon Capital Solutions est une application web développée avec Spring Boot permettant la gestion de plusieurs entités métier utilisées dans un environnement de finance de marché :
 
-## Setup with Intellij IDE
-1. Create project from Initializr: File > New > project > Spring Initializr
-2. Add lib repository into pom.xml
-3. Add folders
-    - Source root: src/main/java
-    - View: src/main/resources
-    - Static: src/main/resource/static
-4. Create database with name "demo" as configuration in application.properties
-5. Run sql script to create table doc/data.sql
+- BidList
+- CurvePoint
+- Rating
+- RuleName
+- Trade
+- User
 
-## Implement a Feature
-1. Create mapping domain class and place in package com.nnk.springboot.domain
-2. Create repository class and place in package com.nnk.springboot.repositories
-3. Create controller class and place in package com.nnk.springboot.controllers
+L'application propose un CRUD complet pour chacune de ces entités ainsi qu'une authentification sécurisée avec Spring Security.
 
-## Security
-1. Create user service to load user from  database and place in package com.nnk.springboot.services
-2. Add configuration class and place in package com.nnk.springboot.config
+---
+
+# Technologies
+
+- Java 17
+- Spring Boot
+- Spring Data JPA
+- Spring Security
+- Thymeleaf
+- Bootstrap 4
+- MariaDB
+- Maven
+- JUnit 5
+- Mockito
+
+---
+
+# Architecture
+
+Le projet est organisé selon une architecture en couches :
+
+- Controller
+- Service
+- Repository
+- Domain (JPA Entities)
+
+---
+
+# Prérequis
+
+- Java 17
+- Maven 3.x
+- MariaDB 10.x
+- IntelliJ IDEA (ou autre IDE)
+
+---
+
+# Configuration de la base de données
+
+Créer une base de données :
+
+```sql
+CREATE DATABASE poseidon;
+```
+
+Créer un utilisateur :
+
+```sql
+CREATE USER 'poseidon_user'@'localhost' IDENTIFIED BY 'your_password';
+GRANT ALL PRIVILEGES ON poseidon.* TO 'poseidon_user'@'localhost';
+FLUSH PRIVILEGES;
+```
+
+Configurer ensuite le fichier :
+
+```
+src/main/resources/application.properties
+```
+
+avec les paramètres de connexion.
+
+---
+
+# Initialisation de la base
+
+Exécuter le script SQL fourni :
+
+```
+doc/data.sql
+```
+
+---
+
+# Lancement de l'application
+
+Depuis IntelliJ :
+
+```
+Run SpringbootApplication
+```
+
+ou avec Maven :
+
+```
+mvn spring-boot:run
+```
+
+L'application est accessible à l'adresse :
+
+```
+http://localhost:8080
+```
+
+---
+
+# Authentification
+
+L'application utilise Spring Security.
+
+Les mots de passe sont encodés avec BCrypt avant leur enregistrement en base de données.
+
+Un utilisateur administrateur doit être créé avant la première connexion.
+
+---
+
+# Fonctionnalités
+
+CRUD complet pour :
+
+- Users
+- Bid Lists
+- Curve Points
+- Ratings
+- Rule Names
+- Trades
+
+---
+
+# Tests
+
+Le projet contient :
+
+- des tests unitaires (JUnit 5 + Mockito)
+- des tests d'intégration Spring Boot pour les Repository
+
+---
+
+# Modèle physique de données
+
+Le modèle de données comprend les tables suivantes :
+
+- Users
+- BidList
+- CurvePoint
+- Rating
+- RuleName
+- Trade
+
+![poseidon_diagram.png](doc/poseidon_diagram.png)
